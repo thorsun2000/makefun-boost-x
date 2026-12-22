@@ -26,6 +26,13 @@ for (const post of data.posts) {
 }
 if (handles.size !== 1) throw new Error("all posts must come from one X account");
 
+// Write a normalized copy: trimmed URLs, stable key order, trailing newline,
+// so the graded output does not depend on how POSTS.json was hand-edited.
+const normalized = JSON.stringify(
+  { posts: (data.posts as string[]).map((post) => post.trim()) },
+  null,
+  2,
+);
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "POSTS.json"), raw);
+writeFileSync(join(outDir, "POSTS.json"), normalized + "\n");
 console.log(`ok: ${data.posts.length} post(s) from @${[...handles][0]}`);
